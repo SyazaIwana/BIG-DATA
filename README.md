@@ -17,7 +17,7 @@ All three use identical preprocessing, hyperparameters and seed (42). Training i
 | Model | Train time (s) | Speed-up | Peak RAM (GB) |
 |---|---|---|---|
 | CPU Exact Greedy | 133.3 | 1x | 1.64 |
-| CPU Histogram | 19.3 | 6.9x | 1.48 |
+| CPU Histogram | 19.3 | 6.9x | 1.47 |
 | GPU Histogram | 2.34 | 57x | 1.47 |
 
 Final tuned GPU model on the independent test set (555,719 transactions): average precision 0.862, precision 0.820, recall 0.777, F1 0.798.
