@@ -1,0 +1,1147 @@
+% RESEARCH PROPOSAL FINAL YEAR PROJECT/ KERTAS CADANGAN PROJEK TAHUN AKHIR
+% BACHELOR OF OPERATIONS RESEARCH WITH DATA SCIENCE/ SARJANA MUDA PENYELIDIKAN OPERASI DENGAN SAINS DATA
+% TEMPLATE LaTeX VERSION 5.0
+
+% Department of Defence Science/ Jabatan Sains Pertahanan
+% Faculty of Defence Science and Technology/ Fakulti Sains dan Teknologi Pertahanan
+% National Defence University of Malaysia/ Universiti Pertahanan Nasional Malaysia
+% MODIFIED BY/ DIUBAH SUAI OLEH SHARIFAH AISHAH BINTI SYED ALI <aishah@upnm.edu.my>
+
+% Type of document - font size 12pt
+% Change to PTA.cls for the Malay version
+\documentclass[12pt]{FYP}
+ 
+%-------------------------------------------------------------------%
+%  LOAD PACKAGES
+%-------------------------------------------------------------------%
+% Font, language, paper
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[expert]{mathdesign}
+\usepackage{babel}
+\usepackage[utf8]{inputenc} 
+\usepackage[a4paper]{geometry}
+\usepackage{scrextend}
+\usepackage{lipsum}
+
+% Gantt Chart
+\usepackage{pgfgantt}
+% Custom styling for Gantt Chart
+\definecolor{fyp1bar}{RGB}{70, 130, 180}   % Steel Blue
+\definecolor{fyp2bar}{RGB}{46, 139, 87}    % Sea Green
+\definecolor{groupgray}{RGB}{100, 100, 100}
+
+% Graphics, table, figures, mathematics, arithmetics, symbol elements
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usetikzlibrary{calc}
+\usetikzlibrary{decorations.pathmorphing}
+\usepackage{dblfloatfix}
+\usepackage{float}
+\floatstyle{ruled}
+\usepackage{rotfloat}
+\usepackage{array}
+\usepackage{tabularx}
+\providecommand{\tabularnewline}{\\}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{calc}
+\usepackage{stackrel}
+% Enumerate, itemize and description
+\usepackage{enumitem}
+\addtokomafont{labelinglabel}{\sffamily\bfseries}
+% Justify texts
+\usepackage{ragged2e}
+\usepackage{microtype}
+\sloppy
+% Underline
+\usepackage[normalem]{ulem}
+\usepackage{soul}
+% Page divider
+\usepackage{afterpage}
+% Hyperlinks in document
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=blue,
+    filecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue
+}
+% Empty page
+\usepackage{emptypage}
+% APA referencing style
+\usepackage[round,authoryear]{natbib}
+\usepackage{etoolbox}
+\newcounter{bibcount}
+\makeatletter
+\patchcmd{\@lbibitem}{\item[}{\item[\hfil\stepcounter{bibcount}{\thebibcount.}}{}{}
+\setlength{\bibhang}{2\parindent}
+\renewcommand\NAT@bibsetup%
+   [1]{\setlength{\leftmargin}{\bibhang}\setlength{\itemindent}{-\parindent}%
+       \setlength{\itemsep}{\bibsep}\setlength{\parsep}{\z@}}
+\makeatother
+% Load algorithm
+\usepackage{algorithmic} 
+\newfloat{algorithm}{tbp}{loa}[chapter]
+\providecommand{\algorithmname}{Algorithm}
+\floatname{algorithm}{\protect\algorithmname}
+% Spacing
+\usepackage{setspace}
+ %ToC
+\usepackage{titletoc}
+\usepackage{textcase}
+\usepackage{multicol}
+\renewcommand\contentsname{Table of Contents}
+% Chapter
+\usepackage{sectsty}
+\usepackage{titlesec}
+\chapternumberfont{\centering\normalsize\MakeUppercase} 
+\chaptertitlefont{\centering\normalsize\MakeUppercase}
+\titleformat{\section}
+  {\normalsize\bfseries}
+  {\thesection}{12pt}{\normalsize}
+ \titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}{12pt}{\normalsize}
+\usepackage{tocbasic}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries}
+  {}        % Remove “Chapter 1”
+  {0pt}
+  {\LARGE}
+
+%-------------------------------------------------------------------%
+% PAPER LAYOUT -  MARGIN SETTINGS
+%-------------------------------------------------------------------%
+\geometry{left=40mm, right=25mm, top=25mm, bottom=25mm, includefoot, headheight=13.6pt}
+
+%-------------------------------------------------------------------%
+% THESIS INFORMATION
+%-------------------------------------------------------------------%
+% Title FYP
+\title{FORECASTING EV ADOPTION TRENDS FOR INFRASTRUCTURE READINESS IN MALAYSIA}		
+% Student's name									
+\author{NUR SYAZA IWANA BINTI KODRI}	
+% Student's matrics no.		               	 				
+\matrics{2240324}            
+% Faculty                                               					
+\faculty{Faculty of Defence Science and Technology}
+% University					
+\university{National Defence University of Malaysia}	
+% Degree					
+\degree{Bachelor of Operations Research with Data Science}	
+% Date			
+\date{2026}		
+% Main supervisor's name											
+\mainsupervisor{Ts Dr. Fazilatulaili Binti Ali}
+% Co-supervisor's name (if applicable)										
+\cosupervisor{Dr. Ruzanna Binti Mat Jusoh}								  		
+
+%+++++++++++++++++++++++++++++++++++%
+% DOCUMENT STARTS
+%+++++++++++++++++++++++++++++++++++%
+\begin{document}
+
+% This baseline skip gives sufficient line spacing for an examiner to easily markup the thesis with comments
+\baselineskip=18pt plus1pt
+
+% Set the number of sectioning levels that get a number and appear in the contents
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Create a title page from the preamble info
+\maketitle   
+
+% Blank page              										
+\afterpage{\blankpage}	
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% ROMAN PAGES START
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+
+% Start Roman page numbering
+\begin{romanpages}          										
+\phantomsection
+
+%-------------------------------------------------------------------%
+% NOMENCLATURE
+%-------------------------------------------------------------------%
+% Include in TOC
+
+% Generate and include a list of figures
+\listoffigures              										
+\addcontentsline{toc}{chapter}{List of Figures}
+
+% Generate and include a list of tables
+\listoftables            											
+\addcontentsline{toc}{chapter}{List of Tables}
+
+% Generate and include a table of contents
+\tableofcontents  
+
+% End roman page numbering          										
+\end{romanpages}            										
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+ % ROMAN PAGES END
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% BEGIN
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+\doublespacing
+
+\chapter{Introduction}
+
+\section{Background of the Study}
+
+This paper provides an overview of the background of the study. The implementation of electric cars (EVs) has grown dramatically and has become a significant means of greenhouse gas emissions reduction. Governments worldwide are driving the adoption of EVs over traditional cars, which take different forms, including policies, subsidies as well as investments in charging systems. This change is assisted by national policies in Malaysia seeking to attain net-zero carbon by 2050 alongside enhancing a less polluted and healthier transportation system. Consequently, it is anticipated that the rate of EV registrations will only increase, which will subsequently result in a greater need of strategically located charging infrastructure \citep{Yau2024}. Nonetheless, the emerging quick EV registration also poses a challenge in terms of how many EVs will be charged in the future. Without corresponding development of charging infrastructure to EVs, there is a risk of charging stations being overcrowded, having longer queues, and having reduced efficiency in terms of service. Hence, predicting the future uses of EV is imperative to plan the charging infrastructure and allocate resources adequately.  
+
+With the ongoing increase in EV adoption, charging infrastructure and its availability and efficiency have become an important consideration in successful adoption of electric mobility. Earlier research indicated that accessibility of charges, speed of charge, dependability and waiting duration have a considerable impact on charging experience and general satisfaction of users. The lack of adequate charging infrastructure can add to the charging anxiety of users 1 and can deter potential buyers to adopt EVs. Thus, the concept of infrastructure planning ought to consider the future demand instead of the present utilisation to make sure that charging stations will be efficient and able to sustain the ev growth over time \citep{Huang2026,Li2026}.
+ 
+High-quality analytical and forecasting tools are needed to aid efficient infrastructure planning by evaluating past patterns of EVs registration, and predict future EV adoption rates. The current research is a study analysis of the historical EV registration to analyze patterns of EV adoption, predict the future EV adoption patterns, and determine the readiness of charging infrastructure. The result is anticipated to help policy makers and infrastructure developers to design an efficient and sustainable charging network.
+
+The shift to electric mobility is receiving significant recognition in Malaysia with national policies like the National Energy Transition Roadmap (NETR) and other policies related to sustainable transportation to achieve the long-term environmental and economic goals. Such programs reflect the level of willingness among the government to expand its EV adoption and develop the national framework of charging infrastructure to meet the demand in the future. But, the ever-increasing number of EV registrations needs a strategic approach in terms of infrastructure planning where the number of charging facilities needs to be adequate, available, and up to a level to cater to the charging needs of various states in the future. Predictability of EV uptake processes is thus critical to inform decision making, enhance the responsiveness of infrastructure, and lessen the likelihood of future discrepancy of EV expansion to the supply of charging stations \citep{Yau2024,Rahi2025}. Figure~\ref{fig:ev_registration_trend} shows the trend of electric vehicle (EV) registrations in Malaysia from 2022 to June 2026.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Illustration/EV_Registration_Trend.png}
+    \caption{\textbf Trend of Electric Vehicle (EV) Registrations in Malaysia (2022 -June 2026)}
+    \label{fig:ev_registration_trend}
+    Context: This is an illustration created by the author using the Road Transport Department (JPJ) vehicle registration data available on   data.gov.my (2026).
+    \vspace{-0.3cm}
+    \centering
+\end{figure}
+
+According to Figure~\ref{fig:ev_registration_trend}, the number of electric vehicle registered in 2022 was 4,300, which rose significantly to 44,813 in 2025 and 31,738 EVs were registered in the first half of 2026. This trend positively confirms the rising trend in the implementation of electric vehicles in Malaysia and emphasizes the necessity to determine the future charging infrastructure needs, so that when more people become EV users they can count on access to charging infrastructure.  
+
+This chapter includes a summary of the research by providing background of the research, problem statement, research aim and objectives and research questions, scope of the research and significance of the research. The paper aims at understanding and predicting the evolution of electric vehicle (EV) adoption to prepare infrastructures in Malaysia based on past vehicle registration statistics. This chapter provides a background to the research and introduces a setting to the literature review in the second chapter.
+
+
+\section{Problem Statement}
+
+There has been a rapid adoption of electric vehicles (EV) in Malaysia with the government still encouraging sustainable transportation with a series of policies and incentives. The Malaysian government to this effect aimed to install 10,000 public EV chargers by 2025 by Low Carbon Mobility Blueprint 2021 to 2030. Nevertheless, by November 2025, this figure was only 5,360 charging points throughout the country, which means that the distribution of charging infrastructure has not been compared to the increase in the number of EVs \citep{Lee2025}. 
+
+This disconnect indicates that there is slower than expected development of charging infrastructure, which creates doubts about its potential to accommodate the current expansion of EVs in Malaysia. Moreover, recent research findings showed that the distribution of charging stations is uneven in the country, with more spots in cities than in rural and along major highways \citep{Mutian2025}. The problem is evident especially during the time of festive seasons like Hari Raya Aidilfitri where most Malaysians drive long distances to visit their home towns. Shifting EV drivers during festive days like Hari Raya Aidilfitri might have to think through their charging stop location especially along the highways and Rest and Service Areas (R\&R). This underscores why the available and accessible charging infrastructure is necessary to allow the rising use of EVs during high travel times \citep{NST2024}.  
+
+The present state of affairs points to the necessity to have infrastructure planning that will take into account future EV growth instead of merely basing on a current demand. Previous studies have shown that charging infrastructure availability is one of the main factors influencing EV adoption in Malaysia \cite{WanAbAziz2026}, while charging stations should be strategically located to ensure convenient access for EV users \citep{Shariff2026}. Although previous studies have examined EV adoption, charging infrastructure, and charging station planning, these aspects have often been investigated separately. Limited research has examined EV registration counts in relation to state, manufacturer, and 4 vehicle type using a countdata modelling approach in the Malaysian context. Poisson regression is a commonly used approach for modelling count data, while its suitability depends on the dispersion characteristics of the response variable \citep{Hasimabdulmuttaleb2024}. Without reliable forecasts of future EV growth, charging infrastructure planning may not adequately meet future demand, resulting in insufficient charging capacity and longer waiting times for EV users. Therefore, there is a need for a study that supports evidence-based planning to ensure that Malaysia’s charging infrastructure is adequately prepared for the continued growth of EV adoption. 
+
+\section{Research Aim and Objectives}
+
+The research aims and objectives are expressed as in 1.3 Research Aim and Objectives. 
+
+This research question is to forecast the electric vehicle registration in Malaysia. The study will use vehicle registration data to look at EV growth and the factors related to EV registrations. Based on the results, an estimation of the number of charging bays and capacity will be made. 
+
+\begin{enumerate}[label=\Roman*.]
+    \item To analyse the increase or decrease of electric, hybrid and petrol cars in Malaysia based on past vehicle registration records. 
+
+    \item To find out how the number of electric vehicle registration can be predicted using Poisson Regression with the state, manufacturer, and vehicle type as possible predictors. 
+
+    \item To make forecasts of electric vehicle registrations in Malaysia using the ARIMA model.
+
+    \item To determine the number of charging bays and the capacity of the charging service per state and Rakan Niaga group according to the predicted adoption level of the electric vehicles in each state using Queueing Theory. 
+\end{enumerate}
+
+\section{Research Questions}
+
+The study will have the following research questions:
+
+\begin{enumerate}[label=RQ\arabic*:]
+    \item How have the electric, hybrid, and petrol vehicles grown historically in Malaysia?
+
+    \item Does a Poisson Regression predicting EV registrations in Malaysia depend on a state, manufacturer, and a vehicle type? 
+
+    \item How do we forecast the trend of the adoption of EV in Malaysia through the ARIMA model? 
+
+    \item How many bays and the capacity of charging services needed at the various Malaysian states and the Rakan Niaga category should be in light of the predicted EV adoption behaviour? 
+\end{enumerate}
+
+\section{Scope of the Study}
+
+The research is based on the prediction of the electric vehicle (EV) adoption trend, and estimation of charging infrastructure preparedness in Malaysia through the historical vehicle registration data of all Malaysian states and Rakan Niaga category. The data will include monthly figures of vehicle registrations between January 2023 and June 2026, but will only include three types of fuel, which are: electric, hybrid petrol, and petrol vehicles. The dataset will consist of variables like the date of registration, type of fuel, producer, type of vehicles and state. In the case of the analysis of EV registration, the explanatory variables are used by the state, manufacturer, and the type of vehicle. The research is also restricted to historical vehicle registration statistics and does not put into account other factors like consumer behaviour, charging tariffs, changes to government policy, economic factors and future changes in technology as these are out of scope of this study. 
+
+\section{Significance of the Study}
+
+The research also adds to the existing literature by offering more evidence with regard to EV adoption trends and the readiness of the charging infrastructure in Malaysia. Through comparing the numbers of EVs registered in the past and predicting their future adoption rates, the research will serve a valuable role by helping to predict upcoming EV trends and the necessary amount of charging facilities, which could inform the evidence-based planning approach to the ongoing evolution of the Malaysian EV environment.  
+
+The results can be used by government agencies, transport authority, and the providers of the charging infrastructure to help organize the planning and distribution of resources to be more successful and efficient. Improved forecasts of future EV adoption can aid decision makers to enhance the planning of charging infrastructure, minimize the likelihood of congestion and increase the availability of charging services to a variety of states in Malaysia.  
+
+Furthermore, the conclusions can be applicable to EV users and the community by contributing to building a more accessible and efficient charging network. The introduction of better infrastructure planning can improve the confidence of the user in the use of EV and it can also lead to the development of sustainable transport in the long-term in Malaysia.
+
+
+\section{Chapter Summary}
+
+In this chapter, the background of this study was presented, and the evolution of the adoption of electric vehicles (EV) and the necessity of the preparedness of the Malaysian charging infrastructure was addressed. It also gave the problem statement, research aim and objectives, research questions, scope of the research and significance of the study. These paragraphs put in place the ground and framework of the study. The second chapter examines the appropriate literature that has been published relative to EV adoption, count-data modelling and Poisson Regression, methods of forecasting, charging infrastructure and Queueing Theory to employ the study. 
+
+\section{Thesis Organization}
+
+This thesis is made up of five chapters. Chapter 2 samples the literature on the adoption of electric vehicles (EVs), count-data modelling and Poisson Regression, forecasting methods, infrastructure to charge vehicles, and Queueing Theory. It also summarizes past researches and find the research gap that pertains to this study.  
+
+Chapter 3 explains the research design, the source of research data, description of research process, analysis methods proposed, software and tools to be used, evaluation of the model and ethical issues in this study.  
+
+Chapter 4 outlines the anticipated results of the research, given the proposed research methodology, and also explains the anticipated role of the results in EV adoption prediction and the preparedness of the charging infrastructure in Malaysia.  
+
+Chapter 5 gives the project work plan, schedule and the time frame of completion of the research tasks. 
+
+
+\chapter{Literature Review}
+
+\section{Background of the Research Domain}
+
+Another trend that has gained significance in the shift to sustainable transportation is the adoption of electric vehicle (EV). With the continuous rising of EV adoption, studies have shed a growing interest in analyzing the factors linked to the intention of consumers to adopt EVs. \cite{Raghuvanshi2025} have studied EV adoption intention considering extended theory of planned behaviour framework with inclusion of optimism, innovativeness and range anxiety. They found that the attitude, subjective norms, perceived behavioural control, innovativeness, and range anxiety had a significant correlation to the EV adoption intention, but optimism had no direct impact. These results show that behavioural determinants and technology-related issues are pertinent to explain EV adoption intention. 
+
+The fact that electric mobility continues to develop also demonstrates the relevance of charging technologies and infrastructure. \cite{Acharige2022} provided an overview of wired and wireless charging systems of battery electric vehicles. The review identifies the contribution of various charging technologies towards facilitating the charging needs of battery electric vehicles. Thus, the knowledge of charging technologies is applicable to EV charging infrastructure development and design.
+ 
+With a rise in EV usage, the resultant rise in charging need may pose extra burden to the electricity systems. \cite{Kyriakopoulos2026} emphasized that the rising EV numbers lead to a rise in electricity consumption and pose difficulties in managing the grid, energy planning, and developing infrastructure. They also highlighted that predicting EV charging consumption could enhance the stability of energy supply, stability of the grid, the distribution of charging infrastructure, and energy and urban planning. 
+
+Forecasting then becomes a significant aspect of EV infrastructure planning as, in the future, the EV development and charging demand must be taken into account when planning infrastructure capacity. Using the EV charging consumption data at station, regional, and city scales, \cite{Kyriakopoulos2026} compared a variety of forecasting models, i.e., ARIMA, XGBoost, GRU, LSTM, and Transformer models. ARIMA was provided as a classical statistical control due to its simplicity and ease of interpretation, but the study indicated that the performance of forecasting changes depending on forecasting horizons and levels of spatial aggregation. 
+
+In general, the body of research of this study is focused on EV adoption, EV registration patterns, charging infrastructure, as well as prediction. Presuming literature, EV adoption is affected by both behavioural and technology factors, and higher EVs usage leads to greater charging infrastructure needs. The analysis of historical trends in EV registration can thus offer an analytical foundation to predict future EV development, and aid in planning charging infrastructure. These spheres precondition the analysis of the trends in EV registration, prediction of its further adoption, and the evaluation of the preparedness of the Malaysian charging infrastructure.
+
+\section{Review of Existing Methods}
+
+Electric vehicle (EV) studies have implemented various techniques of analysis to understand adoption and future trends of EV, and the effectiveness of charging infrastructure. Such techniques include regression analysis, count-data models, statistical time-series forecasting, machine learning and deep learning, and queueing models. Depending on the purpose of the research and the specifics of the available data, each method is or is not as appropriate. 
+
+Factors related to EV adoption have been tested by the use of regression analysis. \cite{Yau2024} used Multiple Linear Regression (MLR) in combination with the Theory of Planned Behaviour to examine the purchase intention of 250 Malaysian respondents toward EVs. Perceived vehicle performance, social influence and environmental awareness were discovered to be significant predictors of EV purchase intention, whereas vehicle price and charging infrastructure did not have a significant impact. The article illustrates how regression analysis is used to determine variables that are related to the EV adoption intention. Nonetheless, it emphasized a survey-based purchase intention as opposed to future trends in EV registration. 
+
+In count-based results, Poisson Regression is usually employed with counts of events as the dependent variable. \cite{Abudu2024} used a Poisson Regression Model to test EV adoption in China in 2010-2022 based on the data. The relationship between the counts of EV adoption and the factors was tested with the help of the model. \cite{Edwards2024} have also successfully used Poisson Regression in their EVrelated study to estimate pedestrian casualties in electric and hybrid-electric cars in Great Britain. These papers show how Poisson Regression can be applied to the count or rate data of EVs.
+  
+To model the future labour demand and registration patterns of EV using historical data, statistical time-series models are normally performed to make predictions. ARIMA, ARIMAX, XGBoost, Prophet, and Vector Autoregression (VAR) were compared in \cite{Kalkura2026} based on the EV registration data in the United States. Their findings revealed that VAR gave the minimum forecasting error, whilst Prophet got long term trends. ARIMA, SARIMA, and ETS were also implemented by \cite{DurmusSenyapar2024} in the fully electric vehicle sales of Türkiye, monthly, between the years 2016 and 2023. Their paper indicated the application of time-series models in helping to analyse trends in EV sales and predicting the future sales. These studies suggest that historical EV sales and registration can be utilized to predict the EV trends in the future. 
+
+EV-related forecasting has been used with machine learning and deep learning approaches as well. \cite{Kalkura2026} added XGBoost to the models of EV registration prediction. \cite{Tian2024} suggested a BiLSTM proposal model with transfer learning towards EV charging-demand prediction. \cite{Zheng2025} created a HMMC framework of highway EV charging-demand forecasting. These works illustrate the application of state of art modelling methods to predict the demand of EVs. Nevertheless, these methods typically imply more complex models in comparison with traditional statistical forecasting methods. 
+
+The standard of operational performance of EV charging infrastructure is assessed using queueing models. Waiting time, queue length, charger utilisation measurement, and service capacity are some of the measures that can be studied using these models. \cite{Varshney2026} created a stochastic queueing model of the EV charging stations to assess the charging station performance. \cite{Hu2026} suggested a Queue-Battery Model to analyze the situation with charging congestions and its impact on energy consumption. These papers illustrate how queueing strategies have been used in the consideration of the performance of the charging infrastructure under the EV demand. 
+
+Generally, past research has implemented various approaches depending on the EV-related issue at hand. Adoption-related factors have been studied with the help of MLR, and count based EV-related outcomes have been studied with the help of Poisson Regression. Forecasting future EV sales and registration patterns have been accomplished using timeseries models, including ARIMA and SARIMA, and more challenging forecasting issues have been tackled with machine learning and deep learning techniques. The performance of charging infrastructure has been assessed by using queueing models. Thus, the choice of methods will depend on the purpose of the research, characteristics of data, and the outcomes to be found. Section 2.4 additionally compares the methods reviewed and their use in the past studies.  
+
+\begin{landscape}
+
+\begin{table}[H]
+
+\centering
+
+\caption{Summary of Existing Methods and Related EV Studies}
+
+\label{tab:existing_methods}
+
+\footnotesize
+
+\renewcommand{\arraystretch}{1.15}
+
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\centering\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}p{3.0cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+}
+
+\toprule
+
+\textbf{Author} &
+\textbf{Country} &
+\textbf{Dataset} &
+\textbf{Method} &
+\textbf{Main Finding} &
+\textbf{Limitation} \\
+
+\midrule
+
+Tan Le Yau et al. (2024) &
+Malaysia &
+250 survey respondents &
+MLR + TPB &
+Vehicle performance, social influence and environmental awareness significantly influenced EV purchase intention. &
+Focused on purchase intention rather than future EV registrations. \\
+
+\addlinespace[5pt]
+
+Abudu et al. (2024) &
+China &
+EV adoption data, 2010--2022 &
+Poisson Regression + Negative Binomial &
+Poisson Regression was used to model EV adoption counts and examine related factors. &
+The study considered overdispersion through the Negative Binomial Model. \\
+
+\addlinespace[5pt]
+
+Edwards et al. (2024) &
+Great Britain &
+Vehicle travel and pedestrian casualty data &
+Poisson Regression &
+Poisson Regression was used to analyse casualty rates involving electric and hybrid-electric vehicles. &
+Focused on pedestrian casualty rates rather than EV registration forecasting. \\
+
+\addlinespace[5pt]
+
+Senyapar \& Aksoz (2024) &
+Türkiye &
+Monthly fully electric vehicle sales &
+ARIMA, SARIMA, ETS &
+Forecasting models were used to estimate future EV sales and capture time-series patterns. &
+Focused on EV sales in Türkiye. \\
+
+\addlinespace[5pt]
+
+Tian et al. (2024) &
+Spain &
+EV charging-station and building data &
+BiLSTM + Transfer Learning &
+Transfer learning improved station-level charging-demand forecasting in data-scarce conditions. &
+Focused on charging-demand forecasting rather than EV registration forecasting. \\
+
+\addlinespace[5pt]
+
+Varshney et al. (2026) &
+India &
+Charging-system modelling data &
+Stochastic Queueing Model &
+Queueing analysis provided charging-station performance measures for capacity planning. &
+Focused on charging-station performance rather than EV adoption forecasting. \\
+
+\addlinespace[5pt]
+
+Kalkura et al. (2026) &
+USA &
+AFDC EV registration data &
+ARIMA, ARIMAX, XGBoost, Prophet, VAR &
+VAR achieved the lowest forecasting error, while Prophet captured long-term trends. &
+Focused on EV registrations in the United States. \\
+
+\addlinespace[5pt]
+
+Hu et al. (2026) &
+China &
+Grid and traffic simulation &
+Queue-Battery Model &
+Charging congestion substantially increased energy consumption. &
+Focused on charging congestion rather than EV registration forecasting. \\
+
+\bottomrule
+
+\end{tabularx}
+
+\end{table}
+
+\end{landscape}
+
+\section{Review of Related Studies}
+
+The embracement, projection, and charging infrastructure of electric vehicles (EVs) have been reviewed recent studies based on the various lenses. Such investigations do have a positive impact on understanding EV development and the problem of maintaining the existing charging capacity in the future. 
+
+\cite{Yau2024} examined EV purchase intent of 250 Melaka purchasers in Malaysia. The study used Multiple Linear Regression on the Theory of Planned Behaviour framework to identify how accepted vehicle performance, social influence, and environmental awareness were important factors in purchase intention. The investigation, however, did not consider the future trends of EV registration, but rather consumer intention. 
+
+In their study, \cite{Abudu2024} analyzed EV adoption in China, based on the data between 2010 and 2022 and used Poisson Regression to predict the number of EV adoptions. A Negative Binomial Model was also taken into consideration in order to overcome possible overdispersion in the study. The article gives an illustration of count-based regression in analysing EV adoption in China. 
+
+In \cite{DurmusSenyapar2024}, the monthly total sales of fully electric vehicles in Türkiye were randomized with ARIMA, SARIMA, and ETS models to forecast EV sales in the future. Their findings revealed that there was an upward trend in sales of EV and offered a projection of future years. \cite{Kalkura2026} compared some of the forecasting models such as ARIMA, ARIMAX, Prophet, VAR, and XGBoost to analyse the trends in EV registration in the United States. These studies reflect the application of past EV sales and registration statistics to forecast EV growth. 
+
+Queuing has also been used to analyse charging infrastructure. To assess the performance of the charging stations such as utilisation and waiting time, \cite{Varshney2026} designed a stochastic queueing model.\cite{Hu2026} have come up with a Queue-Battery Model that can be used to analyze the congestion at the charging station and its impact on energy consumption. These papers reveal that it is vital to consider chargingsystem performance in order to design infrastructure to meet the growing EV demand. 
+
+In general, the studies reviewed have looked at the EV adoption, EV forecasting, and charging infrastructure individually. Consumer studies concentrate primarily on the intention to adopt and forecasting studies concentrate on future EV sales or registration patterns and queueing studies concentrate on charging-system performance. These similarities denote the possibility to bridge EV registration analysis, future EV adoption prediction, and capacity of charging infrastructure within Malaysian context. This gives a ground to evaluate the preparedness of the charging infrastructure to the growing EV utilisation.  
+
+\section{Comparison of Previous Studies}
+
+\label{sec:comparison_previous_studies}
+
+Previous studies have applied different analytical approaches to examine EV adoption, future EV trends, and charging infrastructure. The selected studies vary in terms of their research objectives, data sources, methods, and findings. Table~\ref{tab:comparison_previous_studies} presents a comparison of the studies most relevant to the approaches considered in this research.
+
+\begin{landscape}
+
+\begin{table}[H]
+
+\centering
+
+\caption{Comparison of Previous Studies}
+
+\label{tab:comparison_previous_studies}
+
+\footnotesize
+
+\renewcommand{\arraystretch}{1.15}
+
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\centering\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{2.5cm}
+    >{\raggedright\arraybackslash}p{2.8cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+}
+
+\toprule
+
+\textbf{Author} &
+\textbf{Country} &
+\textbf{Objective} &
+\textbf{Dataset} &
+\textbf{Method} &
+\textbf{Main Finding} &
+\textbf{Limitation} \\
+
+\midrule
+
+Abudu et al. (2024) &
+China &
+Examine EV adoption &
+EV adoption data, 2010--2022 &
+Poisson Regression &
+Poisson Regression was used to analyse EV adoption counts and related factors. &
+Study focused on the Chinese context. \\
+
+\addlinespace[5pt]
+
+Senyapar \& Aksoz (2024) &
+Türkiye &
+Forecast EV sales &
+Monthly EV sales, 2016--2023 &
+ARIMA, SARIMA, ETS &
+The models were used to forecast future EV sales. &
+Study focused on the Turkish EV market. \\
+
+\addlinespace[5pt]
+
+Kalkura et al. (2026) &
+USA &
+Forecast EV registrations &
+AFDC EV registration data &
+ARIMA, ARIMAX, Prophet, VAR, XGBoost &
+VAR achieved the lowest forecasting error, while Prophet captured long-term trends. &
+Study focused on the US context. \\
+
+\addlinespace[5pt]
+
+Tian et al. (2024) &
+Spain &
+Forecast EV charging demand &
+EV charging station data &
+BiLSTM with Transfer Learning &
+The proposed model improved forecasting performance under data-scarce conditions. &
+Requires a more complex modelling approach. \\
+
+\addlinespace[5pt]
+
+Varshney et al. (2026) &
+India &
+Evaluate charging station performance &
+Charging-system data &
+Stochastic Queueing Model &
+The model evaluated charging station utilisation and waiting time. &
+Results depend on model assumptions. \\
+
+\addlinespace[5pt]
+
+Hu et al. (2026) &
+China &
+Analyse charging congestion &
+EV network and battery-related data &
+Queue-Battery Model &
+The model examined charging congestion and its effect on energy consumption. &
+Involves a complex modelling framework. \\
+
+\bottomrule
+
+\end{tabularx}
+
+\end{table}
+
+\end{landscape}
+
+The comparison shows that the earlier researches have covered various areas of development of EVs. \cite{Abudu2024} performed Poisson Regression on the number of EVs adopted, but \cite{DurmusSenyapar2024} and \cite{Kalkura2026} estimated the future sales and registrations of EVs with the help of time-series and other forecasting models. \cite{Tian2024} concentrated on the issue of charging-demand forecasting, and \cite{Varshney2026} and \cite{Hu2026} concentrated on the charging-system performance and congestion. 
+
+The studies also demonstrate that the selection of method is also based on the objective of research and the nature of the data. Count-based EV adoption data can be handled by Poisson Regression, future EV trends can be estimated with the use of the forecasting models, and operational properties of the charging infrastructure can be evaluated through the use of the queueing-based modeling. Nevertheless, the analyzed papers basically tackle the adoption of EVs, prediction, and charging networks in the singular. Future EV registration forecasts hence give insights into future EV growth, without necessarily revealing whether the current charging infrastructure can support the actual projected demand. 
+
+Following this comparison, this research uses Poisson Regression, ARIMA, and Queueing Theory in addressing its various research objectives. We apply Poisson Regression to discuss the number of EV registrations and the chosen predictors, and to ARIMA to predict future EV registrations based on past registration numbers. The Queuing Theory is then applied to analyze the charging infrastructure performance by considering the estimated EV demand. A combination of these methods offers a composite ground to evaluate the development of EV and the availability of adequate charging infrastructure in Malaysia. 
+
+\section{Research Gaps}
+
+Although there is already an extensive collection of literature on the adoption and charging infrastructure of electric vehicles (EVs), there are still numerous research gaps. To begin with, earlier research has been mainly carried out on particular issues within the EV research areas, e.g., consumer behaviour, prediction of accuracy or charging station functionality. Although these studies can shed a lot of light, many of them explore these issues in isolation and not in a comprehensive context of planning the infrastructure.  
+
+Second, numerous forecasting studies have been carried out based on the datasets in countries like the United States, Türkiye, China and Spain. Though these studies prove the effectiveness of many forecasting methods, their results cannot be directly applied to Malaysia as due to some differences among countries, the rates of EVEs adoption, governmental policies, market situation, and development of the charging infrastructure varies. This means that there is a necessity to have forecasting studies assume the registration data in Malaysia EV are used to bring more local infrastructure planning insights.  
+
+Third, the bulk of the prior forecasting research has been dedicated to finding methods to enhance prediction accuracy through the comparison of various statistical and machine learning and deep learning models. Nevertheless, very little has been done regarding the interpretation of these prediction outcomes into a feasible infrastructure planning. The mere prediction of future EV adoption is not a sign that the current charging framework will be used to meet the demand in the future. Moreover, not much literature has explored the importance of vehicle registration attributes like the state, manufacturer, and model in determining the EV registrations preceding future demand, especially in the context of Malaysia.  
+
+Lastly, as much as queueing based studies have effectively been used to assess charging station performance through the consideration of the waiting time, charger utilisation and location congestion, the studies mostly make the assumption that the future charging demand is known. Literature is limited in merging EV adoption forecasting and queueing analysis to assess the infrastructure preparedness of the charging infrastructure on the same platform.  
+
+Thus, this paper fills these gaps with the help of Poisson Regression to compare the number of EV registrations and the number of specific predictors and ARIMA to predict future EV registrations through the historical Malaysian data and Queueing Theory to analyze the performance of charging infrastructure on the basis of the estimated demand relation. The combination of the methods offers a framework of connecting the EV registration pattern, the future development of EVs, and the willingness of the charging infrastructure in the Malaysian setting. 
+
+
+\chapter{Research Methodology}
+
+This chapter explains the research design and the research methodology of analysing the electric vehicle (EV) adoption rates and evaluating the readiness of the charging infrastructure in Malaysia. It describes the research methodology, data gathering and data preparation, initial data analysis, Poisson Regression to find the strong predictors of EV adoption, Autoregressive Integrated Moving Average (ARIMA) forecasting of future adoption of EVs and the use of Queueing Theory as a means to estimate the necessary charging capacity. The approach will fill the four research objectives of the research paper, which initially involves the analysis of historical EV registration patterns, then the modelling of count data, EV adoption prediction and assessment of charging infrastructure. The experiment draws on the historical data regarding vehicle registration during 2023 to 2026 of the first half of the year and generates the forecasts of EV registration during 2027 during the first and the second half of the year. 
+
+\section{Research Design}
+
+This research follows a quantitative research design where secondary data in terms of vehicle registration is used and statistical modelling methods employed. The research design aim is to investigate the trends in the registration of electric vehicles (EV) over the years, isolate notable predictors of EV registrations, project future EV adoption, and determine the charging infrastructure demand in the Malaysian states and the Rakan Niaga category. The research has a sequential research model where the vehicle registration data are first collected, cleaned, classified and then aggregated and then the preliminary analysis is then made. After that, Poisson Regression is used to investigate the association between the number of EV registrations and the number of chosen predictors and ARIMA prediction is used to hone the number of EV registrations in future months. 
+
+The EV registrations forecasted between January and June 2027 is then applied to predict future charging demand. The required charging capacity and simulation of the performance of the charging system is then calculated by putting the estimated demand in M/M/n Queueing Model. Lastly, the capacity required to charge with the available charging infrastructure is compared to establish the difference between the existing infrastructure and the capacity required to charge in order to measure charging infrastructure readiness. On the whole, the research design creates a scientific relationship between EV registration trends, important predictors, EV adoption in Malaysia in the future and the presence of charging infrastructure in Malaysia. 
+
+
+\section{Research Process}
+
+Figure 3.2 is a summary of the six stream research process that is used in this research. The analysis will start with gathering and preparation of vehicle registration data and then preliminary data analysis which will involve analysis of data properties and distribution. Poisson Regression is then applied to find significant predictors of EV registrations and ARIMA is also used to project EV registrations in future between January and June 2027. 
+ 
+The EV registrations predicted are then employed to predict the demand and the rate of arrival, $\lambda$. The service rate, $\mu$, is calculated according to the average time of charging service. These parameters are then fed into the M/M/n Queueing Model to calculate the number of charging bays required and performance of the charging systems. Lastly, the necessary charging capacity is matched with the current charging infrastructure to measure the gap in the charging infrastructure and the readiness of the charging infrastructure. 
+
+The six phases are:
+
+\begin{enumerate}
+    \item Data Collection and Preparation
+    \item Preliminary Data Analysis
+    \item Poisson Regression
+    \item ARIMA forecasting EV Adoption
+    \item Queuing and Demand Charging Analysis
+    \item Infrastructure Gap and Readiness Assessment
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Illustration/Research_Process}
+    \caption{Research process flowchart}
+    \label{fig:research_process}
+\end{figure}
+
+The study design relates the vehicle registration data with initial data analysis, Poisson. Regression, ARIMA prediction, charging-demand model estimation, arrival-rate and service-rate model estimation, M/M/n Queueing Analysis, necessary charging capacity and comparison with the current infrastructure using charging. 
+
+\section{Data Sources}
+
+It is based on secondary data, acquired by publicly available sources. The primary data are the Car Registration Transactions data retrieved via data.gov.my with the Road Transport Department (JPJ) as its origin. The dataset includes the information on vehicle registration (date of registration, type of fuel, manufacturer, type of the vehicle, and state/location). With these variables, it is analyzed to examine the trends in EV registrations, find the key predictors of EV registrations by using Poisson Regression, and create the time series to apply the ARIMA forecasting monthly. 
+
+These vehicle registration data are between January 2023 and June 2026. The secondary sources, such as secondary data on the average charge service time and available charging bays, will also provide additional data. Service rate is calculated using the average service time that the charging service takes and the available charging bay data are utilized to compare with the demanded capacity of the charging asset with the available charging infrastructure. 
+
+\section{Data Collection and Preparation}
+
+The vehicle registration documents between January 2023 and June 2026 would have a common dataset. The variables to be analyzed are then selected and set up to suit the purposes of analysis as per their purpose of analysis. 
+
+The date of registration (date\_reg) is translated into a standard date. The registration date is used to obtain the year and month to facilitate monthly analysis. The state variables, type variables, fuel variables, and the maker variables are categorized as the variables to be analyzed further. 
+
+The statistical analyses are preceded by cleaning the data. Missing values, duplicate records, invalid dates, and mismatched category labels and records not falling within the selected study period are verified against the dataset. Before aggregation, inconsistent categorical labels are standardised and the aggregated data are subsequently aggregated. 
+
+Any duplicate found in the records are scrutinized and then removed since duplicate registration records may also have an impact on the calculated registration counts and hence the Poisson Regression and ARIMA output. 
+
+This data are then pooled based on the needs of the respective analyses. To preliminarily analyse the data, registration records are summarised on the basis of year, month, type of fuel, state/location, manufacturer, and type of vehicle. In Poisson Regression, EV registration data is combined to get EV registration counts based on the explanatory variables of choice. In the case of ARIMA, EV registrations are clustered by month in each of the state/location categories to create the monthly time series. 
+
+\subsection{Treatment of Rakan Niaga}
+
+The dataset retains Rakan Niaga in a different category of location. It is not a Malaysian state since it is not a geographical state. Rakan Niaga is also subjected to the same steps of analysis where needed, which involve preliminary analysis, Poisson Regression, monthly aggregation of EV, ARIMA prognostication, estimation of charging-demand and also Queueing Theory. In presenting the results, however, Rakan Niaga is given separately as opposed to the Malaysian states.
+
+\section{Preliminary Data Analysis}
+
+The initial analysis of the data is done to explore the key features and trends of the vehicle registration data with the analysis of the data carried out before the statistical models are implemented. 
+
+The analysis will look into the historic registration patterns of electric, hybrid petrol, and petrol cars between January 2023 and June 2026. Registration change is analyzed using descriptive statistics and graphical analysis to evaluate changes in registration over time. 
+
+The distribution of EV registrations is also studied based on: 
+
+\begin{itemize}
+    \item state/location,
+    \item manufacturer, and
+    \item vehicle type
+\end{itemize}
+
+The analysis offers a preliminary perspective on EV adoption trends and disparities by the location, manufacturer, and vehicle type. The results of this step are applied to the further Poisson Regression and ARIMA analysis. 
+
+\section{Poisson Regression}
+
+Poisson Regression is used to study the correlation of the number of EV registrations with the expected explanatory variables.  This analysis addresses the research objective of determining whether state/location, manufacturer, and vehicle type are significant predictors of EV registrations. Poisson Regression is selected because the dependent variable represents the number of EV registrations, which is count data. 
+
+The dependent variable is the EV registration count, while the explanatory variables are: 
+
+\begin{itemize}
+    \item state/location,
+    \item manufacturer, and
+    \item vehicle type.
+\end{itemize}
+
+The Poisson Regression model is expressed as:
+
+\[
+\log(\lambda_i)=\beta_0+\beta_1X_{1i}+\beta_2X_{2i}+\cdots+\beta_kX_{ki}
+\]
+
+where:
+
+\begin{itemize}
+    \item $\lambda_i$ = expected EV registration count for observation $i$,
+    \item $\beta_0$ = intercept,
+    \item $\beta_k$ = regression coefficients, and
+    \item $X_{ki}$ = explanatory variables.
+\end{itemize}
+
+Since state/location, manufacturer, and vehicle type are categorical variables, they are converted using dummy variables before being included in the model. A reference category is established for each categorical variable to allow the estimated coefficients to be interpreted relative to the corresponding reference category. 
+
+The statistical significance of the explanatory variables is assessed using their p-values. A significance level of 0.05 is used to determine whether a predictor has a statistically significant relationship with EV registration counts. The estimated coefficients are also interpreted to determine the direction and relative effect of the explanatory variables on EV registration counts. The fitted Poisson Regression model is evaluated to assess its suitability for the EV registration count data. Diagnostic analysis of models and goodness of fit are addressed to find out whether the model is adequate in describing the observed registration counts. This analysis creates the primary result of the research the determination of relevant predictors of EV registrations, which deals with Research Objective 2 of the study.  
+
+\section{ARIMA Forecasting}
+
+Monthly EV registrations will be predicted with the help of Autoregressive Integrated Moving Average (ARIMA) model in accordance with the state/location category. The historical monthly data on registering EVs between January 2023 and June 2026, with 42 monthly observations per place, will be used to run this model, and it will provide forecasting of the period between January to June 2027. 
+
+In every state/location, the number of cars registered/opened each month will be put in a time series to display chronologically. Time series stationarity among the time series will be analyzed and then the ARIMA model will be fitted. Where desirable, differencing will be used to ensure that it is stationary. 
+The ARIMA model is represented as: 
+
+\[
+ARIMA(p,d,q)
+\]
+
+where:
+
+\begin{itemize}
+    \item \textbf{p} = order of the autoregressive (AR) component,
+    \item \textbf{d} = degree of differencing, and
+    \item \textbf{q} = order of the moving average (MA) component
+\end{itemize}
+
+The appropriate values of $p$, $d$, and $q$ will be determined based on the characteristics of each time series and appropriate model selection criteria and diagnostics. The selected ARIMA model will then be fitted to the historical data and used to generate the six-month forecast for January to June 2027.
+
+The forecasted EV registration values will subsequently be used as the basis for charging-demand estimation and Queueing Theory analysis.
+
+\section{Charging Demand Estimation}
+
+The ARIMA forecasts provide the expected number of EV registrations for January to June 2027. These forecast values are used to estimate the charging demand for each state/location category.
+
+However, the number of EV registrations does not directly represent the number of EVs arriving at a charging facility. Therefore, the forecasted EV registrations are first converted into an estimated number of charging arrivals using the selected charging-demand assumption or supporting secondary data.
+
+The estimated charging demand is then expressed as an arrival rate, $\lambda$, which represents the expected number of EVs arriving for charging per unit of time.
+
+The arrival rate is calculated as:
+
+\[
+\lambda = \frac{\text{Expected Number of EV Arrivals}}{\text{Observation Time}}
+\]
+
+where:
+
+\begin{itemize}
+    \item $\lambda$ = arrival rate (EVs per unit of time)
+    \item Expected Number of EV Arrivals = estimated charging demand
+    \item Observation Time = selected operating period
+\end{itemize}
+
+The same procedure is applied separately to each state/location category. The assumptions or secondary information used to convert forecasted EV registrations into charging demand will be clearly reported in the analysis.
+
+\section{Service Rate Estimation}
+
+The service rate represents the number of EVs that can be served by one charging bay per unit of time. It is determined from the average charging service time for one EV.
+
+The service rate, $\mu$, is calculated as:
+
+\[
+\mu = \frac{1}{E[S]}
+\]
+
+where:
+
+\begin{itemize}
+    \item $\mu$ = service rate (EV per unit of time)
+    \item $E[S]$ = the mean time of charging per one EV
+\end{itemize}
+
+The charging service time is divided into a standard unit of time and the service rate computed. As an illustration, the average service time calculated in the form of hours gives a $\mu$ value which gives an indication of the amount of EVs that can be served by a single charging bay per hour. The number to arrive at the average charging service-time is the selected secondary source or recorded assumption comprised in the study. The identical service-rate definition is upheld throughout the Queueing Theory analysis.
+
+\section{M/M/n Queueing Model}
+
+M/M/n Queueing Model is employed to assess the charging system and calculate the number of bays needed in each state/location category. The model takes the estimated service rate, $\mu$ and arrival rate,$\lambda$, as its input parameters. The M/M/n model will assume an arrival following a Poisson process of EVs and the charging service time is randomly distributed and in an exponential fashion. The system comprises parallel charging bays in such a way that the bays become one server. 
+
+The utilisation of the charging system is calculated as: 
+
+\[
+\rho = \frac{\lambda}{n\mu}
+\]
+
+where:
+
+\begin{itemize}
+    \item $\rho$ = system utilisation
+    \item $\lambda$ = arrival rate
+    \item $\mu$ = service rate per charging bay
+    \item $n$ = number of charging bays
+\end{itemize}
+
+The system is considered stable when:
+
+\[
+\rho < 1
+\]
+
+The queueing performance is evaluated using:
+
+\begin{itemize}
+    \item system utilisation,
+    \item average waiting time, and
+    \item average queue length.
+\end{itemize}
+
+The required number of charging bays is determined as the minimum number of servers that satisfies the stability condition, $\rho$ < 1. The corresponding utilisation, average waiting time, and average queue length are then evaluated for the selected number of charging bays. 
+
+\section{Charging Infrastructure Assessment}
+
+The required number of charging bays obtained from the M/M/n Queueing Model is compared with the number of existing charging bays for each state/location category.
+
+The infrastructure gap is calculated as:
+
+\[
+\text{Infrastructure Gap} = \text{Required Charging Bays} - \text{Existing Charging Bays}
+\]
+
+The interpretation of the infrastructure gap is presented in Table 3.11.
+
+\begin{table}[H]
+\centering
+\caption{Interpretation of Infrastructure Gap}
+\label{tab:infrastructure_gap}
+\begin{tabular}{c p{8cm}}
+\hline
+\textbf{Infrastructure Gap} & \textbf{Interpretation} \\
+\hline
+$>0$ & Additional charging bays are required \\
+$=0$ & Existing charging capacity meets the estimated requirement \\
+$<0$ & Existing charging capacity exceeds the estimated requirement \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparison is done to evaluate the preparedness of the current charging infrastructure to meet the predicted EV demand between January and June 2027. A point with a positive infrastructure gap signifies that there is a possibility of need of more capacity in charging. A negative or zero gap means that the current available number of charging bays is adequate with the assumptions made in the queueing analysis. 
+
+\section{Model Evaluation and Validation}
+
+The analysing exercises are examined based on the intent of each approach and then the outcomes are applied under the infrastructure evaluation. 
+
+In the case of Poisson Regression model, the statistical significance of the explanatory variables is going to be analyzed with the help of their p-values. Proper goodness-of-fit and model diagnostic measures are used to evaluate the fitted model whether it best represents the EV registration count data. The chance of overdispersion will also be taken into consideration to determine whether the Poisson model is appropriate to model the observed counts of registration. 
+
+In the case of ARIMA models, model diagnostics is used to evaluate the selected models to ascertain whether they are meaningful to represent the past series of monthly EV registers. Systematic patterns remaining, of the residual, will be checked. Appropriate criteria that will be used to evaluate model selection and forecast performance will depend on actual modelling process. 
+
+In the Queueing Theory case of analysis, the $\lambda$, $\mu$ and $n$ estimated would be verified to be of the appropriate units and definitions with regard to the queueing model. Also the condition of stability, which is $\rho < 1$, will be checked in the number of charging bays chosen. 
+
+As there are no observed charging queue and waiting-time data input in the vehicle registration dataset, the process of evaluating the queueing outcomes will rely on the consistency of the model assumptions, input parameters, and the performance measures calculated instead of giving a direct empirical comparison of the observed queue data. 
+
+\section{Ethical Considerations}
+
+This paper relies on the secondary data that is available in open access and does not entail any personal communication with the respondents. The data on vehicle registration analyzed in the analysis does not involve collection of personal information in the purposes of this research. The information is obtained to be applied to the academic and processed based on the scale of the study. Variables classification, aggregation processes, data preparation, modelling techniques and the assumptions applied in the analysis of the Queueing Theory have been maintained in a clear manner to ensure transparency during the entire research. The findings are presented in form of the analysis carried with findings that may not reflect the anticipated result of the study. 
+
+
+\section{Chapter Summary}
+
+The present chapter introduces the research technique that will be employed to analyze the patterns of EV adoption and the preparedness of Malaysia in terms of the availability of the charging infrastructure. The analysis bases on the vehicle registration data between the periods January and June of every year between 2023 and 2026. The statistical analyses are then done with the data that is cleaned, classified and aggregated. 
+
+Preliminary data analysis It is first utilized to analyze EV registration patterns and their distribution by state/location, manufacturer and vehicle type. Poisson Regression is then applied to determine the significant predictors of EV registrations after which ARIMA is applied to predict the number of EV registrations in January 2027 through June 2027 by each state/location category. 
+
+The modeled EV registrations are then translated to projected charging demand, and an arrival rate, $\lambda$. The average charging service time is used to determine the service rate, $\mu$. These parameters are used in a M/M/n Queueing Model to analyse utilisation, waiting time and queue length and calculate the number of charging bays that should be provided. 
+
+Lastly, the needed charging capacity is compared to the available charging infrastructure to find the infrastructure gap and evaluate whether the charging infrastructure will be a good fit to the predicted EV demand between January and June of 2027. 
+
+\chapter{Expected Findings}
+
+\section{Introduction}
+
+In this chapter, the researchers give the anticipated findings according to the methodology under Chapter 3. It is believed that the study would examine EVs registration trends, establish notable predictors of EVs registration, predict future EVs adoption and evaluate the level of preparedness of charging infrastructure in the Malaysian states and the group of Rakan Niaga. The projected results are explained based on the four research objectives. 
+
+\section{Expected Preliminary Data Analysis}
+
+The preliminary analysis will establish the historic trends in growth and distribution of electric, hybrid petrol and petrol vehicle registration between January 2023 and June 2026. EV registrations should show a general upward trend but the rate of growth will be uneven among states, manufacturers and vehicle. It is anticipated that differences in the EV registration concentrations will occur in different locations, manufacturers, and with different types of vehicles. 
+
+The analysis will give a summary of the patterns of EV adoption and form a foundation of the further statistical analysis and prediction. The research will seek to answer Research Objective 1 which will outline the history and distribution patterns of the electric, hybrid petrol, and petrol vehicle registrations in Malaysia. 
+
+\section{Expected Poisson Regression Analysis}
+
+In the Poisson Regression, the relationship between the number of EV Registrations and the explanatory variables, including all three, will be determined by test variables state/location, manufacturer, and vehicle type. It is anticipated that the statistical significance of the predictors is going to be assessed at the 0.05 significance level and the estimated coefficients will be utilized to explain the direction and the relative influence of the explanatory variables on EV registration counts. 
+
+It is hoped that the analysis will reveal which types of variables and categories will be found to be significantly related to EV registration numbers. Cases of appropriateness of the fitted Poisson Regression model to the count data will also be explored by comparing and analyzing appropriate model diagnostics and goodness-of-fit measures to assurance. These research findings will answer Research Objective 2. 
+
+\section{Expected ARIMA Forecasting Analysis} 
+
+The ARIMA model is anticipated to produce monthly predictions of EV registrations by each state/location group, such as the Rakan Niaga group, between January 2023 and June, 2027 using the past data on registration between January 2023 and June 2026. The correct ARIMA model applied on each time series will be determined using the stationarity aspect, selection criteria of the model as well as diagnostic outcome. 
+
+The projections will determine how EV adoption in the future will go and how large it will be, based on the past trends. The forecast values resulting will then be applied to predict future charging needs and will answer Research Objective 3. 
+
+\section{Expected Charging Demand Estimation} 
+
+The forecasted EV registrations will be used to estimate future charging demand based on the assumptions explained in Chapter 3. The arrival rate, $\lambda$, will show the number of vehicles expected to arrive for charging per unit of time.
+
+Locations with higher forecasted EV registrations are expected to have higher charging demand. This step will connect the EV forecast with the analysis of charging infrastructure capacity.
+
+\section{Expected M/M/n Queueing Analysis} 
+
+The M/M/n Queueing Model will be used to estimate the number of charging bays needed for the expected charging demand. The model will use the arrival rate, $\lambda$, service rate, $\mu$, and number of charging bays.
+
+The model will provide measures such as system utilisation, average waiting time, and average queue length. Different numbers of charging bays will be tested to see how the charging system performs. The system is considered stable when the utilisation, $\rho$, is less than 1. Locations with higher charging demand are expected to need more charging bays to keep the system stable.
+
+\section{Expected Infrastructure Gap and Readiness Assessment} 
+
+Existing infrastructure and preparedness gaps and assessment are expected to conduct an assessment of the anticipated infrastructure gaps and preparedness. The resulting charging capacity which is going to be required based on the queueing analysis will be matched to the current charging infrastructure in the chosen locations. The difference between the required number of charging bays and the existing charging bays will be used to determine the infrastructure gap. 
+
+A positive gap will demonstrate a possible lack of available charging capacity, whereas a zero or negative gap will be the demonstration of the fact that the current capacity might be enough according to the assumptions of the study. The analysis will therefore aim at establishing the locations that have a higher infrastructure pressure and give a general understanding of the charging infrastructure preparedness. These results will answer Research Objective 4. 
+
+\section{Expected Contribution of the Study} 
+
+It will be assumed that the research will offer the quantitative data on EV adoption and the infrastructure preparedness regarding charging in Malaysia. It is hoped that the combination of Poisson Regression, ARIMA predictive tools and Queueing Theory offers a systematic factor that will tie up the trends on the number of EVs registered in the history with the requirements of charging capacity in the future. 
+The results might assist the policymakers, transportation authorities, and Charging infrastructure providers in the process of determining places that might need more charge capacity. It is also anticipated that the study will lead to increased readiness of EV charging infrastructure in Malaysia by means of evidence-based planning.  
+
+\section{Chapter Summary}
+
+The chapter discussed the anticipated results in the four research objectives. The anticipated analysis will consider historical EV registration trends, prominent predictors of EV registration, predict future EV adoption by 2027, and evaluate the shortage and preparedness of the overall charges infrastructure in the selected sites. The following chapter introduces the project schedule and research work plan.
+
+\chapter{Project Work Plan}
+
+\section{Introduction}
+
+This chapter presents the project work plan for the Final Year Project. 
+The work plan outlines the planned activities and timeline for FYP 1 and FYP 2, 
+covering the development of the research chapters, data analysis, EV adoption 
+forecasting, charging infrastructure assessment, and final report preparation.
+
+\section{Project Work Plan}
+
+Figure~\ref{fig:ganttchart} presents the overall project work plan 
+for the Final Year Project. The activities are organised according to the 
+research methodology and scheduled across FYP 1 and FYP 2. FYP 1 focuses on 
+the development of Chapters 1 to 4, while FYP 2 focuses on data analysis, 
+EV adoption forecasting, charging infrastructure assessment, and final report 
+preparation.
+
+\begin{landscape}
+
+\begin{figure}[p]
+\centering
+
+\renewcommand{\arraystretch}{0.62}
+\setlength{\tabcolsep}{0.7pt}
+
+\resizebox{0.82\paperheight}{!}{%
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.0cm}|*{21}{c|}}
+
+\hline
+\multicolumn{22}{|c|}{
+\cellcolor{blue!45}
+\textcolor{white}{\fontsize{8}{9}\selectfont\textbf{FINAL YEAR PROJECT SCHEDULE}}
+}
+\\
+\hline
+
+\cellcolor{blue!45}
+\textcolor{white}{\fontsize{7}{8}\selectfont\textbf{Research Activities}}
+&
+\multicolumn{7}{c|}{
+\cellcolor{blue!35}
+\textcolor{white}{\fontsize{7}{8}\selectfont\textbf{FYP 1}}
+}
+&
+\multicolumn{14}{c|}{
+\cellcolor{purple!55}
+\textcolor{white}{\fontsize{7}{8}\selectfont\textbf{FYP 2}}
+}
+\\
+\hline
+
+\cellcolor{blue!10}
+&
+\fontsize{4.5}{5}\selectfont W1
+& \fontsize{4.5}{5}\selectfont W2
+& \fontsize{4.5}{5}\selectfont W3
+& \fontsize{4.5}{5}\selectfont W4
+& \fontsize{4.5}{5}\selectfont W5
+& \fontsize{4.5}{5}\selectfont W6
+& \fontsize{4.5}{5}\selectfont W7
+& \fontsize{4.5}{5}\selectfont W8
+& \fontsize{4.5}{5}\selectfont W9
+& \fontsize{4.5}{5}\selectfont W10
+& \fontsize{4.5}{5}\selectfont W11
+& \fontsize{4.5}{5}\selectfont W12
+& \fontsize{4.5}{5}\selectfont W13
+& \fontsize{4.5}{5}\selectfont W14
+& \fontsize{4.5}{5}\selectfont W15
+& \fontsize{4.5}{5}\selectfont W16
+& \fontsize{4.5}{5}\selectfont W17
+& \fontsize{4.5}{5}\selectfont W18
+& \fontsize{4.5}{5}\selectfont W19
+& \fontsize{4.5}{5}\selectfont W20
+& \fontsize{4.5}{5}\selectfont W21
+\\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont Topic Selection \& Background (Chapter 1)
+& \cellcolor{blue!45}&\cellcolor{blue!45}& & & & & & & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont Literature Review \& Method Comparison (Chapter 2)
+& &\cellcolor{blue!45}&\cellcolor{blue!45}& & & & & & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont Data Framework, Poisson Regression \& ARIMA Design (Chapter 3)
+& & & &\cellcolor{blue!45}& & & & & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont Expected Findings (Chapter 4)
+& & & & &\cellcolor{blue!45}& & & & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont FYP 1 Report Compilation \& Proofreading
+& & & & & &\cellcolor{blue!45}&\cellcolor{blue!45}& & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{blue!6}
+\fontsize{4.5}{5}\selectfont Proposal Defense / Oral Presentation
+& & & & & & &\cellcolor{blue!45}& & & & & & & & & & & & & & \\
+\hline
+
+\cellcolor{orange!8}
+\fontsize{4.5}{5}\selectfont Data Collection \& Data Preparation
+& & & & & & & &\cellcolor{orange!75}&\cellcolor{orange!75}& & & & & & & & & & & & \\
+\hline
+
+\cellcolor{orange!8}
+\fontsize{4.5}{5}\selectfont Preliminary Data Analysis
+& & & & & & & & & &\cellcolor{orange!75}& & & & & & & & & & & \\
+\hline
+
+\cellcolor{purple!8}
+\fontsize{4.5}{5}\selectfont Poisson Regression
+& & & & & & & & & & &\cellcolor{purple!70}&\cellcolor{purple!70}& & & & & & & & & \\
+\hline
+
+\cellcolor{purple!8}
+\fontsize{4.5}{5}\selectfont EV Adoption Forecasting using ARIMA
+& & & & & & & & & & & & &\cellcolor{purple!70}&\cellcolor{purple!70}&\cellcolor{purple!70}& & & & & & \\
+\hline
+
+\cellcolor{teal!8}
+\fontsize{4.5}{5}\selectfont Charging Demand Estimation
+& & & & & & & & & & & & & & & &\cellcolor{teal!70}& & & & & \\
+\hline
+
+\cellcolor{teal!8}
+\fontsize{4.5}{5}\selectfont M/M/n Queueing Theory
+& & & & & & & & & & & & & & & & &\cellcolor{teal!70}&\cellcolor{teal!70}& & & \\
+\hline
+
+\cellcolor{teal!8}
+\fontsize{4.5}{5}\selectfont Infrastructure Gap \& Readiness Assessment
+& & & & & & & & & & & & & & & & & & &\cellcolor{teal!70}& & \\
+\hline
+
+\cellcolor{teal!8}
+\fontsize{4.5}{5}\selectfont Results, Discussion \& Conclusion
+& & & & & & & & & & & & & & & & & & & &\cellcolor{teal!70}& \\
+\hline
+
+\cellcolor{red!8}
+\fontsize{4.5}{5}\selectfont Final Report Compilation, Correction \& Presentation
+& & & & & & & & & & & & & & & & & & & & &\cellcolor{red!70} \\
+\hline
+
+\end{tabular}
+}
+
+\vspace{0.03cm}
+
+{\fontsize{4}{4.5}\selectfont
+\begin{tabular}{c c c c c c c c c c}
+\cellcolor{blue!45}\rule{0.20cm}{0.20cm}
+& Planning \& Proposal
+&
+\cellcolor{orange!75}\rule{0.20cm}{0.20cm}
+& Data Preparation
+&
+\cellcolor{purple!70}\rule{0.20cm}{0.20cm}
+& Model Development
+&
+\cellcolor{teal!70}\rule{0.20cm}{0.20cm}
+& Analysis \& Assessment
+&
+\cellcolor{red!70}\rule{0.20cm}{0.20cm}
+& Writing \& Presentation
+\end{tabular}
+}
+
+\vspace{0.01cm}
+
+{\fontsize{4}{4.5}\selectfont
+\textbf{FYP 1: 7 weeks \qquad FYP 2: 14 weeks}
+}
+
+\caption{Project Work Plan for the Final Year Project}
+\label{fig:ganttchart}
+
+\end{figure}
+
+\end{landscape}
+
+\section{Chapter Summary}
+
+This chapter presented the project work plan and planned timeline for 
+completing the Final Year Project. The activities are systematically organised 
+across FYP 1 and FYP 2 according to the research methodology to ensure that 
+each stage of the study is completed within the planned timeframe. 
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% END
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% REFERENCES
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+\newpage
+\phantomsection
+
+% Include in TOC 
+% Rename to Malay ''References'' to ''Rujukan''
+%\renewcommand{\bibname}{Rujukan}	
+\addcontentsline{toc}{chapter}{References}
+							
+\bibliographystyle{apalike}	
+
+% Print references
+\bibliography{Reference}			    						
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% APPENDICES START
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+\appendix
+
+%-------------------------------------------------------------------%
+% APPENDIX 1
+%-------------------------------------------------------------------%
+%\chapter{Data 1}
+
+%\lipsum[1]
+
+%-------------------------------------------------------------------%
+% APPENDIX 2
+%-------------------------------------------------------------------%
+%\chapter{Data 2}
+
+%\lipsum[1]
+
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+% APPENDICES END
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%
+
+\end{document}
+
+%++++++++++++++++++++++++++++++++++%
+% DOCUMENT ENDS
+%++++++++++++++++++++++++++++++++++%
